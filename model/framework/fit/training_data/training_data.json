@@ -1,0 +1,35 @@
+{
+  "eos_id": "eos4qda",
+  "slug": "fasmifra",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "pointers_only",
+  "caveat": "Nothing was trained. New molecules are assembled from pieces of the input and of a fixed sample of 100,000 ChEMBL 28 molecules, so the chemistry added to the input is limited to that sample.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl28-100k-fragments",
+      "status": "pointer",
+      "dataset_role": "fragment-library",
+      "dataset": "Random sample of 100,000 molecules from ChEMBL 28 published by the FASMIFRA authors (CHEMBL_100k.smi.xz), cut into fragments by Ersilia",
+      "n_compounds": 100000,
+      "reason_code": "in_checkpoints",
+      "reason": "The fragmented file is in the model repository, model/checkpoints/chembl_frags.smi (9.4 MB). The original sample is public in the authors' repository (1.4 MB compressed, 7.3 MB as text).",
+      "dataset_url": "https://github.com/UnixJunkie/FASMIFRA/blob/4b1e5b007a362a614d6f002a3647ca26bd1c9c47/data/CHEMBL_100k.smi.xz",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "model/framework/code/biased_sampler.py loads model/checkpoints/chembl_frags.smi and atom_types.json; chembl_frags.smi compared line by line with CHEMBL_100k.smi.xz: same 100,000 ChEMBL identifiers in the same order, and the same molecules once the cut marks are removed; ChEMBL version from Berenger and Tsuda 2021, doi 10.1186/s13321-021-00566-4, section Datasets; fragmentation settings from model/checkpoints/README.md",
+      "confidence": "high",
+      "note": "The authors drew the sample with replacement: 97,443 distinct ChEMBL identifiers in 100,000 rows. According to the model's README, Ersilia cut the molecules with the authors' default settings (150 Da, one pass). 4,043 molecules have no cut and stay whole. Every run uses all 100,000 rows, plus the fragments of the input repeated 1,000 times. atom_types.json lists the 36 atom types used in the cut marks and was derived from the same file."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
